@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0a0f1e;
+  --navy-mid: #111827;
+  --teal: #00c9a7;
+  --teal-dim: #00a88a;
+  --gold: #f5c842;
+  --rose: #ff6b6b;
+  --slate: #64748b;
+  --surface: #141c2f;
+  --surface-2: #1a2540;
+  --border: rgba(0,201,167,0.15);
+  --text-primary: #e8edf7;
+  --text-muted: #8896b3;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Crimson Pro', serif;
+  letter-spacing: -0.01em;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,201,167,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(0,201,167,0.4); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* Card hover */
+.topic-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border);
+}
+.topic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,201,167,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,201,167,0.1);
+}
+
+/* Resource link */
+.resource-link {
+  transition: all 0.2s ease;
+}
+.resource-link:hover {
+  background: rgba(0,201,167,0.1);
+  border-color: var(--teal);
+}
+
+/* Search */
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0,201,167,0.1);
+}
+
+/* Category pill */
+.cat-pill.active {
+  background: var(--teal);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--teal), #00f5c4);
+  height: 3px;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
